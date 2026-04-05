@@ -1,0 +1,37 @@
+[
+  {
+    "id": "CS_IOP_AI",
+    "category": "Contract | Enterprise AI",
+    "title": "IOP AI: Intelligent Operational Platform",
+    "subtitle": "Next-Gen Supply Chain & Manufacturing Intelligence",
+    "status": "Production-Ready",
+    "techStack": [
+      "LangGraph", "FastAPI", "ClickHouse", "AWS ECS", "SageMaker", "OpenSearch"
+    ],
+    "architecture": "┌──────────────────────────────────────────────────────────────────────────────────┐\n│                              USER INTERFACES                                      │\n│                                                                                   │\n│  ┌─────────────────┐  ┌─────────────────┐  ┌──────────────┐  ┌───────────────┐  │\n│  │ React Web App   │  │ MS Teams Bot    │  │ iOS App      │  │ Android App   │  │\n│  │ - Dashboards    │  │ - Sales Copilot │  │ - Dashboards │  │ - Alerts      │  │\n│  │ - Chatbot UI    │  │ - Chatbot       │  │ - Approvals  │  │ - Approvals   │  │\n│  └────────┬────────┘  └────────┬────────┘  └──────┬───────┘  └───────┬───────┘  │\n└───────────┼────────────────────┼──────────────────┼──────────────────┼──────────┘\n            │                    │                  │                  │\n            └────────────────────┴──────────┬───────┴──────────────────┘\n                                            │ HTTPS / WSS\n                                            ▼\n┌──────────────────────────────────────────────────────────────────────────────────┐\n│                         AWS APPLICATION LOAD BALANCER                             │\n└────────────────────────────────────────┬─────────────────────────────────────────┘\n                                         │\n                    ┌────────────────────┼────────────────────┐\n                    ▼                    ▼                    ▼\n         ┌──────────────────┐  ┌──────────────────┐  ┌───────────────────┐\n         │  AI CHATBOT API  │  │  DASHBOARD API   │  │  ML/AI SERVICES   │\n         │  (FastAPI/ECS)   │  │  (FastAPI/ECS)   │  │  (ECS/SageMaker)  │\n         │                  │  │                  │  │                   │\n         │ • LangGraph      │  │ • KPI endpoints  │  │ • Forecast Svc    │\n         │ • Dept Agents    │  │ • Chart data     │  │ • MEIO Svc        │\n         │ • RBAC           │  │ • Alert feed     │  │ • Scheduling Svc  │\n         │ • WebSocket      │  │ • Approval flow  │  │ • NLP Svc         │\n         └────────┬─────────┘  └────────┬─────────┘  └────────┬──────────┘\n                  │                     │                      │\n                  └─────────────────────┴──────────┬───────────┘\n                                                   ▼\n┌──────────────────────────────────────────────────────────────────────────────────┐\n│                              SHARED DATA LAYER                                    │\n│                                                                                   │\n│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────────┐   │\n│  │ ClickHouse       │  │ AWS S3           │  │ AWS OpenSearch               │   │\n│  │ (Curated ODS)    │  │ (Data Lake)      │  │ (Vector Search + RAG)        │   │\n│  │                  │  │                  │  │                              │   │\n│  │ • Inventory      │  │ • Raw ERP data   │  │ • SOPs & Procedures          │   │\n│  │ • POs            │  │ • Raw logistics  │  │ • Policies & Training docs   │   │\n│  │ • Shipments      │  │ • Raw logistics  │  │ • Policies & Training docs   │   │\n│  │ • Production     │  │ • Model artefacts│  │ • Department namespaces      │   │\n│  │ • Sales          │  │ • ML features    │  │                              │   │\n│  │ • OEE metrics    │  │ • Audit logs     │  │                              │   │\n│  └────────┬─────────┘  └────────┬─────────┘  └──────────────────────────────┘   │\n│           │                     │                                                 │\n│  ┌────────┴─────────┐  ┌────────┴─────────┐  ┌──────────────────────────────┐   │\n│  │ RDS PostgreSQL   │  │ ElastiCache      │  │ AWS SageMaker                │   │\n│  │ (Chat + Users)   │  │ (Redis Cache)    │  │ (Model training & hosting)   │   │\n│  │ • Sessions       │  │ • Session cache  │  │ • Forecast models            │   │\n│  │ • Messages       │  │ • Rate limits    │  │ • Scheduling models          │   │\n│  │ • Audit logs     │  │ • KPI cache      │  │ • Anomaly detection          │   │\n│  └──────────────────┘  └──────────────────┘  └──────────────────────────────┘   │\n└──────────────────────────────────────────────────────────────────────────────────┘\n                                        ▲\n                                        │ ETL Pipelines (AWS Glue + Lambda)\n                                        │\n┌──────────────────────────────────────────────────────────────────────────────────┐\n│                           DATA INGESTION LAYER                                    │\n│                                                                                   │\n│  ┌───────────────┐  ┌────────────┐  ┌────────────┐  ┌──────────┐  ┌──────────┐ │\n│  │ SYSPRO ERP    │  │ LogiMax    │  │ FreightPop │  │ MOM App  │  │ Odoo     │ │\n│  │ OData API     │  │ API        │  │ API        │  │ API      │  │ API      │ │\n│  │ (15 min sync) │  │ (hourly)   │  │ (RT)       │  │ (RT)     │  │ (daily)  │ │\n│  └───────────────┘  └────────────┘  └────────────┘  └──────────┘  └──────────┘ │\n│                                                                                   │\n│  ┌───────────────────────────────────────────────────────────────────────────┐   │\n│  │ AWS Glue ETL (Clean → Transform → Load into ClickHouse + S3)              │   │\n│  └───────────────────────────────────────────────────────────────────────────┘   │\n└──────────────────────────────────────────────────────────────────────────────────┘",
+    "impact": [
+      "Procurement Optimization: Multi-plant visibility for stockout avoidance & SLOB reduction",
+      "Logistics Flow Intelligence: Real-time ocean container tracking & plant shipment visibility (ETA/BOL)",
+      "Quality Traceability: Scrap cost reduction via end-to-end lot tracing & work center financial analysis",
+      "Sales & Demand Forecasting: AI-driven order predictions & proactive backorder management",
+      "Manufacturing Throughput: Minimized waste & optimized throughput via real-time yield & BOM monitoring",
+      "Security Protocol: Strict departmental data isolation enforced via Agent-based RBAC"
+    ],
+    "links": {
+      "github": "https://github.com/shubh2023az/IOP-AI-Architecture",
+      "demo": "#"
+    }
+  },
+  {
+    "id": "CS_AUTO_PILOT",
+    "category": "Personal | Open-Source",
+    "title": "Cloud-Native AutoML Orchestrator",
+    "subtitle": "Self-Healing Infrastructure for ML Training",
+    "status": "Beta",
+    "techStack": ["Python", "Docker", "Kubernetes", "Azure Functions", "PostgreSQL"],
+    "description": "An open-source tool for personal infrastructure management that leverages AI to predict and prevent system failures in distributed environments.",
+    "links": {
+      "github": "https://github.com/shubh2023az"
+    }
+  }
+]

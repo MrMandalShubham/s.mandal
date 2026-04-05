@@ -1,0 +1,24 @@
+{
+  "highlights": ["Shubham Mandal", "3+ years", "AI solutions", "99.9% backup success"],
+  "text": [
+    "I'm Shubham Mandal, an AI Engineer and Database/Infrastructure Administrator with 3+ years of hands-on experience managing large-scale Oracle environments in enterprise settings. I specialize in building intelligent AI solutions on contract for major companies worldwide while maintaining bulletproof infrastructure.",
+    "My unique dual expertise spans from architecting AI solutions that transform business operations, to ensuring 99.9% backup success rates and designing disaster-recovery strategies that enterprises depend on. I believe the best technology is invisible — it just works."
+  ],
+  "stats": [
+    {
+      "value": "6+",
+      "label": "AI Systems Built",
+      "desc": "Enterprise-grade AI solutions delivered for global companies"
+    },
+    {
+      "value": "3+",
+      "label": "Years Experience",
+      "desc": "Managing mission-critical Oracle & cloud infrastructure"
+    },
+    {
+      "value": "99.9%",
+      "label": "Backup Success",
+      "desc": "Enterprise backup reliability with RMAN & Veritas NetBackup"
+    }
+  ]
+}

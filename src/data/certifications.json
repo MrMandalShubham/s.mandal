@@ -1,0 +1,17 @@
+[
+  {
+    "type": "Active",
+    "items": [
+      "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "Microsoft Certified: Azure Data Fundamentals",
+      "Microsoft Certified: Security, Compliance & Identity (SC-900)"
+    ]
+  },
+  {
+    "type": "Planned",
+    "items": [
+      "NetApp / Storage-Admin Training",
+      "Oracle DBA / SQL Certification"
+    ]
+  }
+]

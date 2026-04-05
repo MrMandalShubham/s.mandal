@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01",
+    "title": "Enterprise AI Automation",
+    "desc": "Built intelligent automation systems that streamline business processes, reducing operational overhead and increasing efficiency for global enterprise clients.",
+    "tags": ["AI/ML", "Python", "Automation"]
+  },
+  {
+    "id": "02",
+    "title": "NLP & Data Intelligence",
+    "desc": "Developed natural language processing pipelines for extracting insights from unstructured enterprise data at scale, powering real-time decision making.",
+    "tags": ["NLP", "Data Pipeline", "LLMs"]
+  },
+  {
+    "id": "03",
+    "title": "Cloud Infrastructure AI",
+    "desc": "Designed AI-driven monitoring and predictive analytics for cloud infrastructure, enabling proactive issue resolution and optimized resource allocation.",
+    "tags": ["Azure", "Monitoring", "AI Ops"]
+  },
+  {
+    "id": "04",
+    "title": "Intelligent Backup Systems",
+    "desc": "Created AI-enhanced backup orchestration tools that intelligently schedule, prioritize, and verify enterprise data protection with near-zero RPO.",
+    "tags": ["RMAN", "AI", "DR Strategy"]
+  },
+  {
+    "id": "05",
+    "title": "Contract AI Solutions",
+    "desc": "Delivered bespoke AI products for international clients — from conversational AI agents to document intelligence platforms serving thousands of users.",
+    "tags": ["LLM", "API", "Production"]
+  },
+  {
+    "id": "06",
+    "title": "AI Performance Optimizer",
+    "desc": "Built ML models that analyze database performance metrics and recommend tuning parameters, reducing average query times significantly across environments.",
+    "tags": ["ML", "Oracle", "Optimization"]
+  }
+]

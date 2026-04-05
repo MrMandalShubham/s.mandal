@@ -1,0 +1,24 @@
+[
+  {
+    "company": "Contract — Global Clients",
+    "role": "AI Engineer",
+    "date": "Ongoing",
+    "desc": [
+      "Built and deployed 6+ AI-powered systems for enterprise clients worldwide, spanning automation, NLP, and data intelligence",
+      "Designed end-to-end AI pipelines from data ingestion to production deployment",
+      "Collaborated with cross-functional teams to integrate AI solutions into existing business workflows"
+    ]
+  },
+  {
+    "company": "DXC Technology",
+    "role": "Senior Infrastructure Analyst",
+    "date": "Aug 2022 — Present",
+    "desc": [
+      "Administer and monitor enterprise Oracle databases on Unix/Linux ensuring high availability for critical applications",
+      "Configure RMAN backups with Veritas NetBackup & HP Data Protector — achieving ~99.9% backup success",
+      "Tune performance via AWR, ASH, ADDM and execution plan analysis to optimize query response times",
+      "Automated DBA and backup operations with shell scripts, cutting manual workload by ~60%",
+      "Support disaster-recovery with regular RMAN restore tests and Data Guard switchover/failover drills"
+    ]
+  }
+]

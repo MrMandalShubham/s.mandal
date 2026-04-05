@@ -1,0 +1,48 @@
+[
+  {
+    "category": "AI & Development",
+    "items": [
+      "AI/ML Engineering",
+      "Python",
+      "LLM Integration",
+      "AI Automation",
+      "Data Pipelines",
+      "API Development"
+    ]
+  },
+  {
+    "category": "Database & Middleware",
+    "items": [
+      "Oracle 11g/12c/19c",
+      "RAC & ASM",
+      "Data Guard",
+      "Data Pump",
+      "Flashback",
+      "SQL & PL/SQL"
+    ]
+  },
+  {
+    "category": "Storage, Backup & Cloud",
+    "items": [
+      "RMAN",
+      "Veritas NetBackup",
+      "HP Data Protector",
+      "Microsoft Azure",
+      "Linux (RHEL)",
+      "Windows Server",
+      "Shell Scripting",
+      "OEM Monitoring"
+    ]
+  },
+  {
+    "category": "Soft Skills",
+    "items": [
+      "Collaborative Problem Solving",
+      "System Thinking",
+      "Technical Leadership",
+      "Agile Orchestration",
+      "Crisis Management",
+      "Root Cause Analysis"
+    ]
+  }
+]
