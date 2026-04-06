@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import caseStudiesData from '../../data/caseStudies.json';
 
 const GitHubIcon = () => (
@@ -61,18 +60,6 @@ const CaseStudyCard = ({ study }) => (
         </div>
       </div>
 
-      {study?.architecture && (
-        <div className="study-architecture">
-          <div className="architecture-label">
-            <Cpu size={14} /> System Architecture Blueprint v1.0
-          </div>
-          <div className="blueprint-container">
-            <pre className="blueprint-text">{study.architecture}</pre>
-            <div className="blueprint-overlay" />
-            <div className="scanline" />
-          </div>
-        </div>
-      )}
     </div>
   </motion.div>
 );
@@ -163,10 +150,7 @@ const CaseStudies = () => {
         }
 
         .study-main {
-          display: grid;
-          grid-template-columns: 1fr 1.5fr;
-          gap: 56px;
-          align-items: start;
+          display: block;
         }
 
         .study-info h2 {
@@ -269,87 +253,9 @@ const CaseStudies = () => {
           color: var(--accent);
         }
 
-        /* Architecture panel */
-        .study-architecture {
-          position: relative;
-          min-width: 0;
-        }
-
-        .architecture-label {
-          font-family: var(--font-mono);
-          font-size: 10px;
-          color: var(--text-muted);
-          margin-bottom: 10px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          opacity: 0.5;
-        }
-
-        .blueprint-container {
-          background: rgba(0, 0, 0, 0.6);
-          border: 1px solid rgba(0, 163, 255, 0.2);
-          border-radius: 8px;
-          padding: 24px;
-          overflow-x: auto;
-          position: relative;
-          box-shadow: inset 0 0 40px rgba(0, 163, 255, 0.05);
-          -webkit-overflow-scrolling: touch;
-          max-height: 480px;
-          overflow-y: auto;
-        }
-
-        .blueprint-container::-webkit-scrollbar { width: 4px; height: 4px; }
-        .blueprint-container::-webkit-scrollbar-thumb {
-          background: var(--accent-muted);
-          border-radius: 4px;
-        }
-
-        .blueprint-text {
-          font-family: var(--font-mono);
-          font-size: 9.5px;
-          line-height: 1.25;
-          color: var(--accent);
-          white-space: pre;
-          opacity: 0.85;
-          text-shadow: 0 0 5px var(--accent-glow);
-          display: block;
-        }
-
-        .blueprint-overlay {
-          position: absolute;
-          inset: 0;
-          background: repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 2px,
-            rgba(0, 0, 0, 0.08) 2px,
-            rgba(0, 0, 0, 0.08) 4px
-          );
-          pointer-events: none;
-          border-radius: 8px;
-        }
-
-        .scanline {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background: rgba(0, 163, 255, 0.08);
-          animation: scan 4s linear infinite;
-          box-shadow: 0 0 15px var(--accent-glow);
-          pointer-events: none;
-        }
-
-        @keyframes scan {
-          0% { top: 0; }
-          100% { top: 100%; }
-        }
 
         /* ── Responsive ── */
         @media (max-width: 1100px) {
-          .study-main { grid-template-columns: 1fr; gap: 40px; }
           .case-study-card { padding: 40px; gap: 36px; }
         }
 
