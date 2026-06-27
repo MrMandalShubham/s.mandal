@@ -29,7 +29,7 @@ const Skills = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="section-label">Capabilities</div>
+            <div className="section-label">Stack</div>
             <h2 className="section-title">Technological Stack</h2>
           </motion.div>
 

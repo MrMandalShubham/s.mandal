@@ -107,7 +107,7 @@ const About = () => {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
           >
-            <div className="section-label">Identity</div>
+            <div className="section-label">Overview</div>
             <h2 className="section-title">
               Bridging AI Innovation<br />& Enterprise Infrastructure
             </h2>

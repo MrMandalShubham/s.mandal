@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useRef, lazy, Suspense } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   motion,
   useScroll,
@@ -7,11 +8,14 @@ import {
   useSpring,
 } from 'framer-motion';
 import heroData from '../../data/hero.json';
-import HeroOrb from '../ui/HeroOrb';
+
+// Three.js orb is heavy — load it separately so the hero text paints instantly
+const HeroOrb = lazy(() => import('../ui/HeroOrb'));
 
 // ─── Magnetic button (desktop only) ──────────────────────
-const MagneticBtn = ({ href, className, children }) => {
+const MagneticBtn = ({ to, className, children }) => {
   const ref = useRef(null);
+  const navigate = useNavigate();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 350, damping: 22 });
@@ -33,7 +37,8 @@ const MagneticBtn = ({ href, className, children }) => {
   return (
     <motion.a
       ref={ref}
-      href={href}
+      href={to}
+      onClick={(e) => { e.preventDefault(); navigate(to); }}
       className={`btn ${className}`}
       style={{ x: sx, y: sy }}
       onMouseMove={onMove}
@@ -68,8 +73,10 @@ const Hero = () => {
   return (
     <>
       <section className="hero" id="home">
-        {/* ─ Three.js orb in background ─ */}
-        <HeroOrb />
+        {/* ─ Three.js orb in background (lazy-loaded) ─ */}
+        <Suspense fallback={null}>
+          <HeroOrb />
+        </Suspense>
 
         <motion.div
           className="hero-content"
@@ -133,10 +140,10 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.9, duration: 0.7 }}
           >
-            <MagneticBtn href="#projects" className="btn-primary">
-              Explore Intelligence
+            <MagneticBtn to="/systems" className="btn-primary">
+              Explore Systems
             </MagneticBtn>
-            <MagneticBtn href="#contact" className="btn-outline">
+            <MagneticBtn to="/connect" className="btn-outline">
               Initiate Contact
             </MagneticBtn>
           </motion.div>

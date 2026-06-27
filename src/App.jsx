@@ -1,21 +1,57 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import CustomCursor from './components/ui/CustomCursor';
 import DataStreamBackground from './components/ui/DataStreamBackground';
 import ScrollProgress from './components/ui/ScrollProgress';
 import BackToTop from './components/ui/BackToTop';
-import SectionDivider from './components/ui/SectionDivider';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Skills from './components/sections/Skills';
-import Experience from './components/sections/Experience';
-import CaseStudies from './components/sections/CaseStudies';
-import Projects from './components/sections/Projects';
-import Contact from './components/sections/Contact';
-import SectionErrorBoundary from './components/ui/SectionErrorBoundary';
+import PageTransition from './components/layout/PageTransition';
 
-// ─── Loading splash ───────────────────────────────────────
+// ── Route-level code splitting ──
+// Each page is its own chunk, so the heavy Three.js bundle (Hero/landing)
+// only downloads when the landing page is actually visited.
+const LandingPage      = lazy(() => import('./pages/LandingPage'));
+const OverviewPage     = lazy(() => import('./pages/OverviewPage'));
+const StackPage        = lazy(() => import('./pages/StackPage'));
+const DeploymentsPage  = lazy(() => import('./pages/DeploymentsPage'));
+const ArchitecturePage = lazy(() => import('./pages/ArchitecturePage'));
+const ConnectPage      = lazy(() => import('./pages/ConnectPage'));
+const SystemsPage      = lazy(() => import('./pages/SystemsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+
+// Back-compat: old /projects links → new /systems routes
+const ProjectSlugRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={`/systems/${slug}`} replace />;
+};
+
+const RouteFallback = () => (
+  <div className="route-fallback" aria-hidden="true">
+    <span className="route-fallback-dot" />
+    <style>{`
+      .route-fallback {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .route-fallback-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 16px var(--accent-glow);
+        animation: rfPulse 1s ease-in-out infinite;
+      }
+      @keyframes rfPulse {
+        0%, 100% { opacity: 0.3; transform: scale(0.8); }
+        50%      { opacity: 1;   transform: scale(1.2); }
+      }
+    `}</style>
+  </div>
+);
+
 const LoadingScreen = ({ fadeOut }) => (
   <div className={`loading-screen ${fadeOut ? 'fade-out' : ''}`}>
     <div className="loader-content">
@@ -67,13 +103,24 @@ const LoadingScreen = ({ fadeOut }) => (
   </div>
 );
 
-// ─── App ──────────────────────────────────────────────────
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    // Move keyboard / screen-reader focus to the start of the new page
+    const main = document.getElementById('main-content');
+    if (main) main.focus({ preventScroll: true });
+  }, [pathname]);
+  return null;
+}
+
 function App() {
-  const [loading,  setLoading]  = useState(true);
-  const [fadeOut,  setFadeOut]  = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [fadeOut, setFadeOut] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const t1 = setTimeout(() => setFadeOut(true),  900);
+    const t1 = setTimeout(() => setFadeOut(true), 900);
     const t2 = setTimeout(() => setLoading(false), 1420);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
@@ -82,52 +129,53 @@ function App() {
     <>
       {loading && <LoadingScreen fadeOut={fadeOut} />}
 
+      <a href="#main-content" className="skip-link">Skip to content</a>
+
       <div className="app-container">
         <DataStreamBackground />
         <CustomCursor />
         <ScrollProgress />
+        <ScrollToTop />
         <Navbar />
 
-        <main style={{ position: 'relative', zIndex: 1 }}>
-          <SectionErrorBoundary name="Hero System">
-            <Hero />
-          </SectionErrorBoundary>
+        <main id="main-content" tabIndex={-1} style={{ position: 'relative', zIndex: 1, outline: 'none' }}>
+          <Suspense fallback={<RouteFallback />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={
+                  <PageTransition><LandingPage /></PageTransition>
+                } />
+                <Route path="/overview" element={
+                  <PageTransition><OverviewPage /></PageTransition>
+                } />
+                <Route path="/stack" element={
+                  <PageTransition><StackPage /></PageTransition>
+                } />
+                <Route path="/deployments" element={
+                  <PageTransition><DeploymentsPage /></PageTransition>
+                } />
+                <Route path="/architecture" element={
+                  <PageTransition><ArchitecturePage /></PageTransition>
+                } />
+                <Route path="/systems" element={
+                  <PageTransition><SystemsPage /></PageTransition>
+                } />
+                <Route path="/systems/:slug" element={
+                  <PageTransition><ProjectDetailPage /></PageTransition>
+                } />
+                <Route path="/connect" element={
+                  <PageTransition><ConnectPage /></PageTransition>
+                } />
 
-          <SectionDivider num={1} label="Identity Protocol" />
+                {/* Back-compat redirects */}
+                <Route path="/projects" element={<Navigate to="/systems" replace />} />
+                <Route path="/projects/:slug" element={<ProjectSlugRedirect />} />
 
-          <SectionErrorBoundary name="Identity Module">
-            <About />
-          </SectionErrorBoundary>
-
-          <SectionDivider num={2} label="System Capabilities" />
-
-          <SectionErrorBoundary name="Capabilities Grid">
-            <Skills />
-          </SectionErrorBoundary>
-
-          <SectionDivider num={3} label="Mission Log" />
-
-          <SectionErrorBoundary name="Experience Trajectory">
-            <Experience />
-          </SectionErrorBoundary>
-
-          <SectionDivider num={4} label="Architecture Blueprints" />
-
-          <SectionErrorBoundary name="Architecture Blueprints">
-            <CaseStudies />
-          </SectionErrorBoundary>
-
-          <SectionDivider num={5} label="Engineering Systems" />
-
-          <SectionErrorBoundary name="Systems Engineering">
-            <Projects />
-          </SectionErrorBoundary>
-
-          <SectionDivider num={6} label="Establish Link" />
-
-          <SectionErrorBoundary name="Communication Link">
-            <Contact />
-          </SectionErrorBoundary>
+                {/* Unknown → landing */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
         </main>
 
         <Footer />

@@ -75,7 +75,7 @@ const CaseStudies = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <div className="section-label cs-label">Advanced Architecture</div>
+        <div className="section-label cs-label">Architecture</div>
         <h2 className="section-title cs-title">System Deep Dives &amp; Contracts</h2>
       </motion.div>
 

@@ -1,38 +1,437 @@
 [
   {
     "id": "01",
-    "title": "Enterprise AI Automation",
-    "desc": "Built intelligent automation systems that streamline business processes, reducing operational overhead and increasing efficiency for global enterprise clients.",
-    "tags": ["AI/ML", "Python", "Automation"]
+    "slug": "iop-ai-platform",
+    "title": "IOP AI — Intelligent Operational Platform",
+    "shortDesc": "Multi-agent supply-chain & manufacturing intelligence platform with departmental RBAC.",
+    "category": "Enterprise AI",
+    "client": "Contract — Global Enterprise",
+    "status": "shipped",
+    "year": "2024–2025",
+    "draft": false,
+    "problem": "A large manufacturing enterprise lacked real-time visibility across procurement, logistics, quality, and demand — leading to stockouts, excess inventory (SLOB), and delayed shipments.",
+    "solution": "Built a multi-agent AI platform with LangGraph orchestrating specialized agents for each business domain. Every agent has RBAC-isolated data access, real-time dashboards, and predictive analytics across the supply chain.",
+    "features": [
+      "Multi-agent architecture with departmental RBAC isolation",
+      "Real-time ocean container tracking (ETA / BOL)",
+      "Work-center financial & throughput analysis",
+      "AI-driven order predictions and backorder management"
+    ],
+    "impact": [
+      "Eliminated stockouts via multi-plant procurement visibility & SLOB reduction",
+      "Reduced scrap cost through end-to-end lot traceability",
+      "Enabled AI-driven demand forecasting for proactive backorder management",
+      "Optimized throughput via real-time yield & BOM monitoring"
+    ],
+    "techStack": {
+      "ai": ["LangGraph", "SageMaker", "OpenSearch"],
+      "backend": ["FastAPI", "ClickHouse", "Python"],
+      "infra": ["AWS ECS", "Docker", "CI/CD"]
+    },
+    "tags": ["LangGraph", "FastAPI", "AWS"],
+    "links": {
+      "github": "https://github.com/shubh2023az/IOP-AI-Architecture",
+      "live": null
+    }
   },
   {
     "id": "02",
-    "title": "NLP & Data Intelligence",
-    "desc": "Developed natural language processing pipelines for extracting insights from unstructured enterprise data at scale, powering real-time decision making.",
-    "tags": ["NLP", "Data Pipeline", "LLMs"]
+    "slug": "layers-loan-manager",
+    "title": "Layers — Private Loan Manager",
+    "shortDesc": "Private two-owner app to track borrowers, loans, payments, collateral, and account balances with reminders.",
+    "category": "FinTech",
+    "client": "Personal",
+    "status": "shipped",
+    "year": "2026",
+    "draft": false,
+    "problem": "Two partners lending from personal savings tracked borrowers, loans, interest, and repayments by hand across notes and memory. Outstanding balances, due dates, overdue amounts, and cash reconciliation were error-prone and hard to keep in sync.",
+    "solution": "A Next.js App Router application backed by Supabase (Postgres, Auth, row-level security hardened to the two owners). All money math lives in pure, single-source calculation functions; reads run through React Server Components and writes through zod-validated Server Actions.",
+    "features": [
+      "Fixed-return and interest-based loans with a transparent completed-months interest model",
+      "Borrower and loan history with on-time vs. late completion analytics",
+      "Manual accounts ledger with derived balances for cash/bank reconciliation",
+      "Loan security/collateral tracking with held/returned status",
+      "Dashboard totals plus due-soon and overdue reminders"
+    ],
+    "impact": [
+      "Replaced scattered manual notes with a single source of truth for balances and overdue status",
+      "Automated interest, outstanding, and delay math, removing hand-calculation errors",
+      "Internal ledger enables reconciliation of on-paper balances against real bank and cash",
+      "Per-borrower credit history supports more informed lending decisions"
+    ],
+    "techStack": {
+      "frontend": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+      "backend": ["Supabase", "PostgreSQL", "Row-Level Security", "Server Actions"],
+      "core": ["Zod", "date-fns"]
+    },
+    "tags": ["Next.js", "Supabase", "FinTech"],
+    "links": {
+      "github": "https://github.com/MrMandalShubham/Layers",
+      "live": "https://layers-tau-six.vercel.app/"
+    }
   },
   {
     "id": "03",
-    "title": "Cloud Infrastructure AI",
-    "desc": "Designed AI-driven monitoring and predictive analytics for cloud infrastructure, enabling proactive issue resolution and optimized resource allocation.",
-    "tags": ["Azure", "Monitoring", "AI Ops"]
+    "slug": "honeymoon-ai",
+    "title": "HoneyMoon AI — Wedding & Event Planning Assistant",
+    "shortDesc": "A bilingual AI consultant that plans UAE weddings by matching couples to real vendors across 20 categories conversationally.",
+    "category": "Conversational AI",
+    "client": "Contract — UAE Wedding & Events Client (via Innovacio Tech)",
+    "status": "shipped",
+    "year": "2026",
+    "draft": false,
+    "problem": "Planning a wedding or large event in the UAE means coordinating 20+ vendor categories — venues, photographers, kosha, catering and more — often bilingually and with cultural requirements like women-only events. Vendor discovery and matching are slow, fragmented and manual.",
+    "solution": "A bilingual conversational backend built on a LangGraph orchestrator: a supervisor router sends each message to a general agent that collects event basics or to one of 20 category agents that ask vendor-specific questions and match real vendors from a structured dataset. Vendor facts are delivered from data through typed SSE events — never generated by the model — for zero hallucination.",
+    "features": [
+      "Bilingual English/Arabic flow with RTL and a warm Emirati consultant persona",
+      "LangGraph supervisor routing to 20 category-specific vendor agents",
+      "Anti-hallucination — vendor prices, contacts and ratings served from a database, not the LLM",
+      "Cross-category memory so event-wide answers (guest count, women-only) are never re-asked",
+      "One-shot intent capture extracting basics, vendor and budget from a single message"
+    ],
+    "impact": [
+      "Eliminated vendor hallucination by separating LLM narrative from database-served facts",
+      "Reduced planning friction via multi-answer extraction and intent memory across turns",
+      "Production-ready backend deployed on Railway and handed off with full API and SSE documentation for a third-party frontend",
+      "Consistent bilingual experience driven by a single end-to-end session language"
+    ],
+    "techStack": {
+      "ai": ["OpenAI GPT-4o", "LangGraph", "Zod"],
+      "backend": ["Node.js", "Express", "Server-Sent Events"],
+      "frontend": ["React 18", "Vite", "Tailwind CSS"],
+      "infra": ["Railway", "File-based JSON store"]
+    },
+    "tags": ["LangGraph", "GPT-4o", "React"],
+    "links": {
+      "github": "https://github.com/Innovacio-Tech/honeymoon-AI",
+      "live": "https://honeymoon-ai-production.up.railway.app"
+    }
   },
   {
     "id": "04",
-    "title": "Intelligent Backup Systems",
-    "desc": "Created AI-enhanced backup orchestration tools that intelligently schedule, prioritize, and verify enterprise data protection with near-zero RPO.",
-    "tags": ["RMAN", "AI", "DR Strategy"]
+    "slug": "saloo-live",
+    "title": "Saloo.live — Barbershop Booking & Queue Platform",
+    "shortDesc": "India-first barbershop platform for appointments, live walk-in queues, and online advance payments.",
+    "category": "Booking Marketplace",
+    "client": "Personal",
+    "status": "active",
+    "year": "2026",
+    "draft": false,
+    "problem": "Neighborhood barbershops run on phone calls and unmanaged walk-ins, so customers wait without knowing queue length and shops lose revenue to no-shows and idle chairs. Owners also lack any digital view of bookings, earnings, staff, or customer history.",
+    "solution": "A monorepo pairing a Next.js (App Router) front-end with Supabase Postgres and Deno edge functions. Bookings use atomic slot-holds plus a Razorpay advance, walk-ins flow through a live token queue, and Postgres row-level security isolates customer, shop-owner, and admin roles; pg_cron drives win-back reminders and slot cleanup.",
+    "features": [
+      "Live walk-in queue with token, people-ahead, predicted wait and turn alerts",
+      "Appointment booking via atomic slot-holds with Razorpay advance payments and dual-confirmation completion",
+      "Shop-owner operations suite: wallet/payouts, barber earnings, commission, tips and attendance",
+      "Loyalty points, two-sided referral rewards, milestones and condition-based offers applied at checkout",
+      "Group booking with one payment across multiple chairs, plus grooming-preference profiles shown to barbers"
+    ],
+    "impact": [
+      "Replaces phone-and-walk-in chaos with real-time queue visibility and estimated wait times",
+      "Reduces no-shows through advance payments and mutual booking-completion confirmation",
+      "Gives owners an end-to-end operations dashboard spanning revenue, commission, tips and staff hours",
+      "Live in production serving real shops with UPI and card payments via Razorpay"
+    ],
+    "techStack": {
+      "frontend": ["Next.js 14 (App Router)", "React", "TypeScript", "Tailwind CSS", "TanStack Query"],
+      "backend": ["Supabase Edge Functions (Deno)", "Razorpay", "Firebase Cloud Messaging"],
+      "data": ["PostgreSQL", "PostGIS", "Row-Level Security", "pg_cron"],
+      "realtime": ["Supabase Realtime"],
+      "mobile": ["Progressive Web App", "Android (APK wrapper)"],
+      "infra": ["Vercel", "Supabase", "Supabase Storage"]
+    },
+    "tags": ["Next.js", "Supabase", "Razorpay"],
+    "links": {
+      "github": "https://github.com/MrMandalShubham/saloo.live",
+      "live": "https://saloo.live"
+    }
   },
   {
     "id": "05",
-    "title": "Contract AI Solutions",
-    "desc": "Delivered bespoke AI products for international clients — from conversational AI agents to document intelligence platforms serving thousands of users.",
-    "tags": ["LLM", "API", "Production"]
+    "slug": "ai-chatbot-plus",
+    "title": "AI Chatbot+",
+    "shortDesc": "White-label RAG chatbot that crawls any website and turns it into an intelligent sales copilot.",
+    "category": "Conversational AI",
+    "client": "Innovacio Technologies",
+    "status": "shipped",
+    "year": "2025",
+    "draft": false,
+    "problem": "Businesses lose potential leads because website visitors can't find answers quickly, leave without engaging, and there's no automated way to capture high-intent prospects from organic traffic.",
+    "solution": "A full-stack RAG-powered chatbot that crawls the client's website via BFS, chunks and embeds content into pgvector, answers visitor questions using semantic search + GPT-4o-mini, and automatically captures leads through a conversational 6-step flow with intent classification.",
+    "features": [
+      "BFS web crawler with automatic chunking and vector embedding",
+      "Semantic search (pgvector cosine similarity) with LLM-generated answers",
+      "LLM-based intent classifier with project-signal safety net",
+      "6-step conversational lead capture with mid-flow question escape hatch",
+      "White-label template — deploy for any client via environment variables"
+    ],
+    "impact": [
+      "Deployed live on Vercel with full chatbot functionality in production",
+      "Captures qualified leads 24/7 with automated booking CTA integration",
+      "100% website crawl coverage — all 18 client pages indexed and searchable",
+      "Fully templatized for multi-client deployment with zero code changes"
+    ],
+    "techStack": {
+      "ai": ["GPT-4o-mini", "text-embedding-3-small", "pgvector", "RAG"],
+      "backend": ["FastAPI", "SQLAlchemy", "asyncpg", "psycopg", "Alembic"],
+      "frontend": ["Vanilla JS Widget", "HTML/CSS"],
+      "infra": ["Vercel Serverless", "Supabase PostgreSQL", "Docker"]
+    },
+    "tags": ["RAG", "FastAPI", "pgvector"],
+    "links": {
+      "github": "https://github.com/MrMandalShubham/InnovacioAi",
+      "live": "https://innovacio-ai.vercel.app"
+    }
   },
   {
     "id": "06",
-    "title": "AI Performance Optimizer",
-    "desc": "Built ML models that analyze database performance metrics and recommend tuning parameters, reducing average query times significantly across environments.",
-    "tags": ["ML", "Oracle", "Optimization"]
+    "slug": "money-monkey",
+    "title": "Money Monkey",
+    "shortDesc": "Personal finance & money-management app.",
+    "category": "FinTech",
+    "client": null,
+    "status": "ongoing",
+    "year": null,
+    "draft": true,
+    "problem": "Placeholder — describe the core problem Money Monkey solves. Replace this in src/data/projects.json.",
+    "solution": "Placeholder — describe how Money Monkey was designed and built. Replace this in src/data/projects.json.",
+    "features": [
+      "Placeholder feature — edit in projects.json",
+      "Placeholder feature — edit in projects.json"
+    ],
+    "impact": [
+      "Placeholder impact / result — edit in projects.json"
+    ],
+    "techStack": {
+      "stack": ["FinTech", "App"]
+    },
+    "tags": ["FinTech", "App"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "07",
+    "slug": "streamroom",
+    "title": "StreamRoom",
+    "shortDesc": "Private, invite-only watch party platform with real-time video sync and live chat.",
+    "category": "Real-Time Streaming",
+    "client": "Personal",
+    "status": "beta",
+    "year": "2025",
+    "draft": false,
+    "problem": "Watching videos together remotely lacks intimacy — mainstream platforms don't offer private, low-latency synchronized playback with a polished, distraction-free experience for couples or small groups.",
+    "solution": "A full-stack real-time application using Socket.IO for sub-second playback synchronization between host and guests, with host-authoritative controls, lightweight time-relay architecture, and a glass-morphism UI optimized for all screen sizes.",
+    "features": [
+      "Host-authoritative playback control with guest auto-sync",
+      "Sub-second time synchronization via lightweight Socket.IO relay",
+      "Live chat with presence indicators and emoji reactions",
+      "Video queue management with YouTube and direct URL support",
+      "Invite-link access with responsive mobile sidebar UI"
+    ],
+    "impact": [
+      "Enables private, synchronized watch parties across any distance",
+      "Achieves <1s playback drift via 500ms polling with ref-based sync",
+      "Zero-auth onboarding — share a link and start watching together"
+    ],
+    "techStack": {
+      "frontend": ["React", "TypeScript", "Vite", "Framer Motion", "react-player"],
+      "backend": ["Node.js", "Express", "TypeScript", "Zod"],
+      "realtime": ["Socket.IO", "WebSocket"],
+      "infra": ["Docker-ready", "ngrok-compatible"]
+    },
+    "tags": ["React", "Socket.IO", "Real-Time"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "08",
+    "slug": "lamtech-ai",
+    "title": "LamTech AI",
+    "shortDesc": "LangGraph multi-agent architecture for an intelligent operations platform.",
+    "category": "Enterprise AI",
+    "client": null,
+    "status": "shipped",
+    "year": null,
+    "draft": true,
+    "problem": "Placeholder — describe the core problem LamTech AI solves. (You mentioned a LangChain/LangGraph architecture doc — tell me to pull from it and I'll fill this.)",
+    "solution": "Placeholder — describe how LamTech AI was designed and built. Replace this in src/data/projects.json.",
+    "features": [
+      "Placeholder feature — edit in projects.json",
+      "Placeholder feature — edit in projects.json"
+    ],
+    "impact": [
+      "Placeholder impact / result — edit in projects.json"
+    ],
+    "techStack": {
+      "ai": ["LangChain", "LangGraph"],
+      "backend": ["Python", "FastAPI"]
+    },
+    "tags": ["LangChain", "LangGraph", "Agents"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "09",
+    "slug": "cloview",
+    "title": "Cloview — AI Trading Dashboard",
+    "shortDesc": "Multi-agent AI trading analysis platform with real-time MT5 market data and smart money detection.",
+    "category": "Algorithmic Trading",
+    "client": "Personal",
+    "status": "ongoing",
+    "year": "2025",
+    "draft": false,
+    "problem": "Retail gold (XAUUSD) traders lack institutional-grade tools — no synthesized order book, no smart money phase detection (AMD cycle), and no unified dashboard that combines 14+ technical agents with real-time market feeds into actionable signals.",
+    "solution": "A full-stack platform connecting MetaTrader 5 via Python to a LangGraph-orchestrated multi-agent pipeline. Each agent (RSI, MACD, Volume Profile, Order Blocks, DOM, AMD, etc.) runs pure-math calculations streamed over WebSocket at 1–5s intervals, while a synthesis agent consolidates votes into a single signal with AI-generated risk management (entry, SL, TP levels, lot sizing).",
+    "features": [
+      "14 specialized technical agents with live calculation streaming via WebSocket",
+      "Synthesized Depth of Market (DOM) order book from candle volume distribution",
+      "Smart money AMD cycle detection with phase enforcement (A→M→D)",
+      "Volume Profile with POC, Value Area, HVN/LVN zones",
+      "AI-powered signal synthesis with confidence scoring and risk management"
+    ],
+    "impact": [
+      "Consolidates 14 independent analyses into a single actionable signal with confidence score",
+      "Provides institutional-grade tools (DOM, Order Blocks, Volume Profile) unavailable on retail CFD platforms",
+      "Sub-second market data refresh with 5s agent recalculation cycle",
+      "Strategy-based architecture allows swapping agent combinations without code changes"
+    ],
+    "techStack": {
+      "ai": ["LangGraph", "LangChain", "OpenAI GPT-4o-mini", "Anthropic Claude"],
+      "backend": ["FastAPI", "Python", "MetaTrader5", "SQLAlchemy", "SQLite", "Pandas", "NumPy"],
+      "frontend": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Recharts", "Lightweight Charts"],
+      "realtime": ["WebSocket", "Uvicorn"]
+    },
+    "tags": ["LangGraph", "MetaTrader5", "Next.js"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "10",
+    "slug": "dadu-studio",
+    "title": "Dadu Studio",
+    "shortDesc": "Placeholder — one-line summary of Dadu Studio (edit in projects.json).",
+    "category": "Creative Studio",
+    "client": null,
+    "status": "ongoing",
+    "year": null,
+    "draft": true,
+    "problem": "Placeholder — describe the core problem Dadu Studio solves. Replace this in src/data/projects.json.",
+    "solution": "Placeholder — describe how Dadu Studio was designed and built. Replace this in src/data/projects.json.",
+    "features": [
+      "Placeholder feature — edit in projects.json",
+      "Placeholder feature — edit in projects.json"
+    ],
+    "impact": [
+      "Placeholder impact / result — edit in projects.json"
+    ],
+    "techStack": {
+      "stack": ["Studio", "Web"]
+    },
+    "tags": ["Studio", "Web"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "11",
+    "slug": "mentoroid-ai",
+    "title": "MentoroidAI — Adaptive Learning Engine",
+    "shortDesc": "Rule-based adaptive learning engine that personalizes K-10 learning paths using real-time mastery, stress, and confidence signals.",
+    "category": "EdTech AI",
+    "client": "Confidential — EdTech Client",
+    "status": "ongoing",
+    "year": "2026",
+    "draft": false,
+    "problem": "Traditional quiz-style learning apps optimize for correct answers, not real understanding, and ignore whether a student is cognitively overloaded or emotionally disengaged — leading to burnout, false mastery signals, and broken learning paths.",
+    "solution": "A 7-layer rule-based architecture where an Adaptive Engine performs real-time mastery estimation and node selection, a Stress & Behavioral Model tracks cognitive load and emotional tilt, a Confidence Engine gates advancement on signal reliability, and a Fail-Safe Governance layer acts as final authority over every decision via a 7-guard priority pipeline.",
+    "features": [
+      "Real-time mastery tracking with adaptive learning-rate decay per concept",
+      "Dual-vector stress model (cognitive load + emotional tilt) driving 4 intervention states",
+      "Confidence engine combining behavioral, interaction, and calibrated self-report signals to gate node advancement",
+      "Fail-safe governance layer with a 7-guard priority hierarchy that overrides engine output when student safety is at risk",
+      "Universal knowledge graph with prerequisite-aware recovery paths, shared across multiple programs/boards"
+    ],
+    "impact": [
+      "Architecture designed for sub-200ms end-to-end decision latency, with the adaptive node decision constrained to under 50ms",
+      "Decision pipeline built for 100% test coverage on all safety guards before any engine output is trusted",
+      "Replaces opaque scoring with an explainable decision trail across mastery, confidence, and stress signals for every interaction"
+    ],
+    "techStack": {
+      "ai": ["Rule-based decision engine", "ML Shadow Layer (observation-only)"],
+      "backend": ["Python", "FastAPI", "Node.js (Fastify gateway)"],
+      "frontend": ["React Native", "Next.js"],
+      "data": ["Neo4j (knowledge graph)", "PostgreSQL", "ClickHouse (event telemetry)", "Redis"],
+      "infra": ["AWS ECS Fargate", "Docker", "GitHub Actions"]
+    },
+    "tags": ["EdTech", "Adaptive Learning", "FastAPI"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "12",
+    "slug": "xauusd-pro",
+    "title": "XAUUSD Pro",
+    "shortDesc": "Algorithmic trading bot for the XAU/USD (gold) market.",
+    "category": "Algorithmic Trading",
+    "client": null,
+    "status": "active",
+    "year": null,
+    "draft": true,
+    "problem": "Placeholder — describe the core problem XAUUSD Pro solves. Replace this in src/data/projects.json.",
+    "solution": "Placeholder — describe the strategy and how XAUUSD Pro was built. Replace this in src/data/projects.json.",
+    "features": [
+      "Placeholder feature — edit in projects.json",
+      "Placeholder feature — edit in projects.json"
+    ],
+    "impact": [
+      "Placeholder impact / result — edit in projects.json"
+    ],
+    "techStack": {
+      "core": ["Python", "MetaTrader 5"]
+    },
+    "tags": ["Trading", "Python", "MT5"],
+    "links": {
+      "github": null,
+      "live": null
+    }
+  },
+  {
+    "id": "13",
+    "slug": "isha-computer",
+    "title": "Isha Computer",
+    "shortDesc": "Placeholder — one-line summary of Isha Computer (edit in projects.json).",
+    "category": "Business Web",
+    "client": null,
+    "status": "shipped",
+    "year": null,
+    "draft": true,
+    "problem": "Placeholder — describe the core problem Isha Computer solves. Replace this in src/data/projects.json.",
+    "solution": "Placeholder — describe how Isha Computer was designed and built. Replace this in src/data/projects.json.",
+    "features": [
+      "Placeholder feature — edit in projects.json",
+      "Placeholder feature — edit in projects.json"
+    ],
+    "impact": [
+      "Placeholder impact / result — edit in projects.json"
+    ],
+    "techStack": {
+      "stack": ["Web", "Business"]
+    },
+    "tags": ["Web", "Business"],
+    "links": {
+      "github": null,
+      "live": null
+    }
   }
 ]

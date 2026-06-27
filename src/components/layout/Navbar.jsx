@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-const navItems = [
-  { name: 'Identity',     href: '#about'       },
-  { name: 'Capabilities', href: '#skills'      },
-  { name: 'Trajectory',   href: '#experience'  },
-  { name: 'Architecture', href: '#case-studies'},
-  { name: 'Systems',      href: '#projects'    },
-  { name: 'Link',         href: '#contact'     },
+const navLinks = [
+  { name: 'Overview',     path: '/overview'     },
+  { name: 'Stack',        path: '/stack'        },
+  { name: 'Deployments',  path: '/deployments'  },
+  { name: 'Architecture', path: '/architecture' },
+  { name: 'Systems',      path: '/systems'      },
+  { name: 'Connect',      path: '/connect'      },
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled]         = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActive]      = useState('');
+  const location = useLocation();
 
-  // Scroll & resize handlers
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
     const onResize = () => { if (window.innerWidth > 900) setMobileOpen(false); };
@@ -27,55 +27,39 @@ const Navbar = () => {
     };
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileMenuOpen]);
 
-  // Active section via IntersectionObserver
-  useEffect(() => {
-    const ids = navItems.map(n => n.href.replace('#', ''));
-    const observers = [];
-
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-
-    return () => observers.forEach(o => o.disconnect());
-  }, []);
+  // Close the mobile menu whenever the route changes
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const close = () => setMobileOpen(false);
+
+  const isActive = (path) =>
+    location.pathname === path ||
+    (path === '/systems' && location.pathname.startsWith('/systems'));
 
   return (
     <>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
-        <a href="#home" className="nav-logo" onClick={close}>
+        <Link to="/" className="nav-logo" onClick={close}>
           S<span>.</span>Mandal
-        </a>
+        </Link>
 
         <ul className="nav-links desktop-menu" role="list">
-          {navItems.map((item) => {
-            const id = item.href.replace('#', '');
-            const isActive = activeSection === id;
+          {navLinks.map((item) => {
+            const active = isActive(item.path);
             return (
               <li key={item.name}>
-                <a
-                  href={item.href}
-                  className={`nav-link interactive ${isActive ? 'active' : ''}`}
+                <Link
+                  to={item.path}
+                  className={`nav-link interactive ${active ? 'active' : ''}`}
                 >
                   {item.name}
-                  {isActive && (
-                    <span className="nav-active-dot" aria-hidden="true" />
-                  )}
-                </a>
+                  {active && <span className="nav-active-dot" aria-hidden="true" />}
+                </Link>
               </li>
             );
           })}
@@ -109,21 +93,18 @@ const Navbar = () => {
           </div>
 
           <ul className="nav-links-mobile" role="list">
-            {navItems.map((item, i) => {
-              const id = item.href.replace('#', '');
-              return (
-                <li key={item.name}>
-                  <a
-                    href={item.href}
-                    className={`interactive ${activeSection === id ? 'mob-active' : ''}`}
-                    onClick={close}
-                  >
-                    <span className="nav-num">/0{i + 1}</span>
-                    {item.name}
-                  </a>
-                </li>
-              );
-            })}
+            {navLinks.map((item, i) => (
+              <li key={item.name}>
+                <Link
+                  to={item.path}
+                  className={`interactive ${isActive(item.path) ? 'mob-active' : ''}`}
+                  onClick={close}
+                >
+                  <span className="nav-num">/0{i + 1}</span>
+                  {item.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -147,7 +128,6 @@ const Navbar = () => {
           border-bottom: 1px solid var(--border);
         }
 
-        /* Logo */
         .nav-logo {
           font-family: var(--font-heading);
           font-size: 22px;
@@ -159,24 +139,23 @@ const Navbar = () => {
         }
         .nav-logo span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
 
-        /* Desktop links */
-        .desktop-menu { display: flex; gap: 28px; list-style: none; }
+        .desktop-menu { display: flex; gap: 20px; list-style: none; }
         .nav-link {
           text-decoration: none;
           color: var(--text-muted);
           font-size: 10.5px;
           font-weight: 500;
-          letter-spacing: 0.25em;
+          letter-spacing: 0.22em;
           text-transform: uppercase;
           font-family: var(--font-mono);
           position: relative;
           padding-bottom: 3px;
           transition: color 0.3s ease;
+          white-space: nowrap;
         }
         .nav-link:hover { color: var(--accent); }
         .nav-link.active { color: var(--accent); }
 
-        /* Active underline dot */
         .nav-active-dot {
           position: absolute;
           bottom: -6px;
@@ -194,7 +173,6 @@ const Navbar = () => {
           to   { transform: translateX(-50%) scale(1); opacity: 1; }
         }
 
-        /* Mobile toggle */
         .mobile-toggle {
           display: none;
           background: none;
@@ -205,7 +183,6 @@ const Navbar = () => {
           line-height: 0;
         }
 
-        /* Mobile overlay */
         .mobile-menu {
           position: fixed;
           inset: 0;
@@ -268,8 +245,8 @@ const Navbar = () => {
           letter-spacing: 0.15em;
         }
 
-        /* Breakpoints */
-        @media (max-width: 1100px) { .desktop-menu { gap: 20px; } }
+        @media (max-width: 1180px) { .desktop-menu { gap: 16px; } .nav-link { letter-spacing: 0.16em; } }
+        @media (max-width: 1000px) { .desktop-menu { gap: 13px; } .nav-link { font-size: 10px; letter-spacing: 0.1em; } }
         @media (max-width: 900px) {
           .navbar { padding: 16px 24px; }
           .navbar.scrolled { padding: 11px 24px; }
