@@ -5,19 +5,18 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Hero from '../components/sections/Hero';
 
 const hubCards = [
-  { to: '/overview',     num: '01', label: 'Overview',     desc: 'Who I am, and how I bridge applied AI with resilient enterprise infrastructure.' },
-  { to: '/stack',        num: '02', label: 'Stack',        desc: 'The languages, frameworks, and platforms I ship production systems with.' },
-  { to: '/deployments',  num: '03', label: 'Deployments',  desc: 'Roles and systems delivered to production across 3+ years.' },
-  { to: '/architecture', num: '04', label: 'Architecture', desc: 'Deep dives into how my flagship systems are designed.' },
-  { to: '/systems',      num: '05', label: 'Systems',      desc: 'The full archive of products and platforms I have built.' },
-  { to: '/connect',      num: '06', label: 'Connect',      desc: 'Start a conversation or commission a build.' },
+  { to: '/work',     num: '01', label: 'Work',     desc: 'Production AI systems, platforms, and automation we have designed and shipped.' },
+  { to: '/services', num: '02', label: 'Services', desc: 'AI systems & agents, full-stack platforms, automation, and data infrastructure.' },
+  { to: '/about',    num: '03', label: 'About',    desc: 'A founder-led AI engineering studio — the team and the operator behind the systems.' },
+  { to: '/process',  num: '04', label: 'Process',  desc: 'How we work: discovery, architecture, build, and ship & support.' },
+  { to: '/contact',  num: '05', label: 'Contact',  desc: 'Start a project or commission a build.' },
 ];
 
 const LandingPage = () => (
   <>
     <Helmet>
-      <title>Shubham Mandal — AI Engineer & Platform Architect</title>
-      <meta name="description" content="The platform of Shubham Mandal — AI Engineer building production-grade intelligent systems. Explore the stack, deployments, architecture, and full systems archive, or start a contract." />
+      <title>Forge & Function — AI Engineering by Shubham Mandal</title>
+      <meta name="description" content="Forge & Function is the AI engineering platform of Shubham Mandal — production-grade intelligent systems. Explore the stack, deployments, architecture, and full systems archive, or start a contract." />
     </Helmet>
 
     <Hero />

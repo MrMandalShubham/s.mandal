@@ -82,6 +82,16 @@ const Hero = () => {
           className="hero-content"
           style={{ y: y1, opacity }}
         >
+          {/* ─ Platform brand kicker ─ */}
+          <motion.div
+            className="brand-kicker"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0, duration: 0.6 }}
+          >
+            Forge<span>&amp;</span>Function
+          </motion.div>
+
           {/* ─ Available badge ─ */}
           <motion.div
             className="av-badge"
@@ -188,6 +198,21 @@ const Hero = () => {
           background: radial-gradient(ellipse, rgba(0,163,255,0.06) 0%, transparent 65%);
           pointer-events: none;
           z-index: 0;
+        }
+
+        /* ─ Platform brand kicker ─ */
+        .brand-kicker {
+          font-family: var(--font-heading);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          color: rgba(255,255,255,0.55);
+          margin-bottom: 14px;
+        }
+        .brand-kicker span {
+          color: var(--accent);
+          opacity: 0.8;
+          padding: 0 2px;
         }
 
         /* ─ Available badge ─ */
