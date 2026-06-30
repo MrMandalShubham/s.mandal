@@ -25,14 +25,14 @@ const ProjectDetailPage = () => {
   if (!project) {
     return (
       <>
-        <Helmet><title>Project Not Found — Forge & Function</title></Helmet>
+        <Helmet><title>Project Not Found — Shubham Mandal</title></Helmet>
         <section className="pd-not-found">
           <div className="section-container" style={{ textAlign: 'center', paddingTop: 200 }}>
             <h1 className="section-title">Project Not Found</h1>
             <p style={{ color: 'var(--text-muted)', marginBottom: 32 }}>
               The project you're looking for doesn't exist or has been moved.
             </p>
-            <Link to="/work" className="btn btn-primary">Browse All Work</Link>
+            <Link to="/systems" className="btn btn-primary">Browse All Systems</Link>
           </div>
         </section>
       </>
@@ -51,7 +51,7 @@ const ProjectDetailPage = () => {
   return (
     <>
       <Helmet>
-        <title>{project.title} — Forge & Function</title>
+        <title>{project.title} — Shubham Mandal</title>
         <meta name="description" content={project.shortDesc || project.desc} />
       </Helmet>
 
@@ -64,8 +64,8 @@ const ProjectDetailPage = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Link to="/work" className="pd-back interactive">
-              <ArrowLeft size={16} /> Back to Work
+            <Link to="/systems" className="pd-back interactive">
+              <ArrowLeft size={16} /> Back to Systems
             </Link>
           </motion.div>
 
@@ -205,7 +205,7 @@ const ProjectDetailPage = () => {
             transition={{ delay: 0.75, duration: 0.5 }}
           >
             {prevProject ? (
-              <Link to={`/work/${prevProject.slug || prevProject.id}`} className="pd-nav-link pd-nav-prev interactive">
+              <Link to={`/systems/${prevProject.slug || prevProject.id}`} className="pd-nav-link pd-nav-prev interactive">
                 <ArrowLeft size={14} />
                 <div>
                   <span className="pd-nav-label">Previous</span>
@@ -214,7 +214,7 @@ const ProjectDetailPage = () => {
               </Link>
             ) : <div />}
             {nextProject ? (
-              <Link to={`/work/${nextProject.slug || nextProject.id}`} className="pd-nav-link pd-nav-next interactive">
+              <Link to={`/systems/${nextProject.slug || nextProject.id}`} className="pd-nav-link pd-nav-next interactive">
                 <div>
                   <span className="pd-nav-label">Next</span>
                   <span className="pd-nav-name">{nextProject.title}</span>
@@ -233,7 +233,7 @@ const ProjectDetailPage = () => {
           >
             <h3>Interested in building something similar?</h3>
             <p>I'm available for AI engineering contracts & platform development worldwide.</p>
-            <Link to="/contact" className="btn btn-primary">Start a Conversation</Link>
+            <Link to="/connect" className="btn btn-primary">Start a Conversation</Link>
           </motion.div>
 
         </div>

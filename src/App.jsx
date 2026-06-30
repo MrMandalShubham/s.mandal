@@ -12,18 +12,19 @@ import PageTransition from './components/layout/PageTransition';
 // ── Route-level code splitting ──
 // Each page is its own chunk, so the heavy Three.js bundle (Hero/landing)
 // only downloads when the landing page is actually visited.
-const LandingPage       = lazy(() => import('./pages/LandingPage'));
-const ServicesPage      = lazy(() => import('./pages/ServicesPage'));
-const WorkPage          = lazy(() => import('./pages/WorkPage'));
-const AboutPage         = lazy(() => import('./pages/AboutPage'));
-const ProcessPage       = lazy(() => import('./pages/ProcessPage'));
-const ContactPage       = lazy(() => import('./pages/ContactPage'));
+const LandingPage      = lazy(() => import('./pages/LandingPage'));
+const OverviewPage     = lazy(() => import('./pages/OverviewPage'));
+const StackPage        = lazy(() => import('./pages/StackPage'));
+const DeploymentsPage  = lazy(() => import('./pages/DeploymentsPage'));
+const ArchitecturePage = lazy(() => import('./pages/ArchitecturePage'));
+const ConnectPage      = lazy(() => import('./pages/ConnectPage'));
+const SystemsPage      = lazy(() => import('./pages/SystemsPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 
-// Back-compat: old /work/:slug + legacy /systems/:slug + /projects/:slug → /work/:slug
-const SlugRedirect = ({ base }) => {
+// Back-compat: old /projects links → new /systems routes
+const ProjectSlugRedirect = () => {
   const { slug } = useParams();
-  return <Navigate to={`/${base}/${slug}`} replace />;
+  return <Navigate to={`/systems/${slug}`} replace />;
 };
 
 const RouteFallback = () => (
@@ -144,37 +145,33 @@ function App() {
                 <Route path="/" element={
                   <PageTransition><LandingPage /></PageTransition>
                 } />
-                <Route path="/services" element={
-                  <PageTransition><ServicesPage /></PageTransition>
+                <Route path="/overview" element={
+                  <PageTransition><OverviewPage /></PageTransition>
                 } />
-                <Route path="/work" element={
-                  <PageTransition><WorkPage /></PageTransition>
+                <Route path="/stack" element={
+                  <PageTransition><StackPage /></PageTransition>
                 } />
-                <Route path="/work/:slug" element={
+                <Route path="/deployments" element={
+                  <PageTransition><DeploymentsPage /></PageTransition>
+                } />
+                <Route path="/architecture" element={
+                  <PageTransition><ArchitecturePage /></PageTransition>
+                } />
+                <Route path="/systems" element={
+                  <PageTransition><SystemsPage /></PageTransition>
+                } />
+                <Route path="/systems/:slug" element={
                   <PageTransition><ProjectDetailPage /></PageTransition>
                 } />
-                <Route path="/about" element={
-                  <PageTransition><AboutPage /></PageTransition>
-                } />
-                <Route path="/process" element={
-                  <PageTransition><ProcessPage /></PageTransition>
-                } />
-                <Route path="/contact" element={
-                  <PageTransition><ContactPage /></PageTransition>
+                <Route path="/connect" element={
+                  <PageTransition><ConnectPage /></PageTransition>
                 } />
 
-                {/* Back-compat redirects — old IA → new company IA */}
-                <Route path="/systems" element={<Navigate to="/work" replace />} />
-                <Route path="/systems/:slug" element={<SlugRedirect base="work" />} />
-                <Route path="/projects" element={<Navigate to="/work" replace />} />
-                <Route path="/projects/:slug" element={<SlugRedirect base="work" />} />
-                <Route path="/connect" element={<Navigate to="/contact" replace />} />
-                <Route path="/overview" element={<Navigate to="/about" replace />} />
-                <Route path="/stack" element={<Navigate to="/about" replace />} />
-                <Route path="/deployments" element={<Navigate to="/about" replace />} />
-                <Route path="/architecture" element={<Navigate to="/about" replace />} />
+                {/* Back-compat redirects */}
+                <Route path="/projects" element={<Navigate to="/systems" replace />} />
+                <Route path="/projects/:slug" element={<ProjectSlugRedirect />} />
 
-                {/* Unknown → home */}
+                {/* Unknown → landing */}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </AnimatePresence>

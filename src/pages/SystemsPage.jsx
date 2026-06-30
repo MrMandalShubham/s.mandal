@@ -8,7 +8,7 @@ import projectsList from '../data/projects.json';
 
 const STATUS_ORDER = ['shipped', 'ongoing', 'active', 'beta'];
 
-const WorkPage = () => {
+const SystemsPage = () => {
   const projects = projectsList || [];
   const [status, setStatus] = useState('all');
   const [category, setCategory] = useState('all');
@@ -40,8 +40,8 @@ const WorkPage = () => {
   return (
     <>
       <Helmet>
-        <title>Work — Forge & Function</title>
-        <meta name="description" content="Selected work from Forge & Function — production AI systems, full-stack platforms, and automation we've designed and shipped. Filter by status and domain, then open any case study." />
+        <title>Systems — Shubham Mandal</title>
+        <meta name="description" content="The full archive of AI systems, platforms, and products built by Shubham Mandal. Filter by status and domain, then open any system to explore its architecture and impact." />
       </Helmet>
 
       <section className="systems-page">
@@ -51,11 +51,11 @@ const WorkPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="section-label">Selected Work</div>
-            <h1 className="section-title">Systems we&apos;ve shipped</h1>
+            <div className="section-label">Systems Archive</div>
+            <h1 className="section-title">Systems I&apos;ve Built</h1>
             <p className="systems-page-sub">
-              Every project is a production system we designed and built — from enterprise AI platforms
-              to trading engines and full-stack products. Open any one for the problem, the architecture, and the impact.
+              Every entry is a real system — from enterprise AI platforms to trading engines
+              and full-stack products. Open any one to see the problem, the architecture, and the impact.
             </p>
           </motion.div>
 
@@ -110,7 +110,7 @@ const WorkPage = () => {
           </motion.div>
 
           <div className="sys-count">
-            <span>{filtered.length} project{filtered.length !== 1 ? 's' : ''}</span>
+            <span>{filtered.length} system{filtered.length !== 1 ? 's' : ''}</span>
             {hasFilter && (
               <button className="sys-reset interactive" onClick={reset}>
                 Clear filters
@@ -131,7 +131,7 @@ const WorkPage = () => {
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Link
-                    to={`/work/${project.slug || project.id}`}
+                    to={`/systems/${project.slug || project.id}`}
                     className="sys-card glass-panel"
                   >
                     <div className="sys-card-top">
@@ -153,7 +153,7 @@ const WorkPage = () => {
                     <div className="sys-card-footer">
                       <span className="sys-card-cat">{project.category}</span>
                       <span className="sys-view">
-                        View Case Study <ArrowRight size={14} />
+                        View System <ArrowRight size={14} />
                       </span>
                     </div>
                   </Link>
@@ -168,7 +168,7 @@ const WorkPage = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <p>No projects match these filters.</p>
+              <p>No systems match these filters.</p>
               <button className="btn btn-outline interactive" onClick={reset}>
                 Clear filters
               </button>
@@ -380,4 +380,4 @@ const WorkPage = () => {
   );
 };
 
-export default WorkPage;
+export default SystemsPage;
